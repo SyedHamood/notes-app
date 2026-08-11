@@ -1,0 +1,123 @@
+@import url('https://fonts.googleapis.com/css2?family=Archivo+Black&family=Lato:ital,wght@0,100;0,300;0,400;0,700;0,900;1,100;1,300;1,400;1,700;1,900&display=swap');
+
+body{
+    background-color: rgb(238, 238, 238);
+}
+.cc:hover{
+    background-color: rgba(0, 0, 0, 0.507);
+    color: white;
+}
+.cc{
+    background-color: rgb(255, 255, 255);
+    
+}
+.contains{
+    outline: 0.5px solid rgba(0, 0, 0, 0.233);
+    background-color: white;
+    position: relative;
+    top: 100px;
+}
+
+hr {
+  border: none;
+  height: 5px;
+  color: #333;  
+  background-color: #333;
+}
+.long span{
+    display: inline-block;
+    font-family: "Archivo Black", sans-serif;
+    font-weight: 400;
+    font-style: normal;
+    color: #00b185;
+    transition: 0.5s;
+}
+.long:hover hr{
+    color: rgb(0, 0, 0);
+    background-color: currentColor;
+    transform: translateY(-5px);
+}
+.long:hover span{
+    color: white;
+    transform: translateY(5px);
+}
+.long:hover{
+    background-color: rgb(139, 139, 139);
+}
+.long hr{
+    transition-duration: 0.5s;
+}
+.details{
+    font-family: "Lato", sans-serif;
+    font-weight: 500;
+    font-style: normal;
+}
+.bi-trash{
+    display: none;
+    height: 40px;
+    aspect-ratio: 1/1;
+    border-radius: 50%;
+    background-color: rgba(253, 48, 48, 0.774);
+    
+}
+
+.long:hover .bi-trash{
+    transform: translateY(5px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    
+    cursor: pointer;
+    font-size: large;
+}
+.bi-trash:hover{
+    background-color: rgba(253, 48, 48, 0.986);
+}
+
+
+
+.bi-person-circle{
+    font-size: 20px;
+    
+}
+
+.cont-login{
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%,-50%);
+    border-radius: 20px;
+    background-color: white;
+    border: 1px solid rgb(147, 147, 147);
+    transition-duration: 0.5s;
+}
+.cont-login:hover{
+    background-color: rgba(2, 128, 23, 0.226);
+}
+.input-log{
+    border: 1px solid rgb(147, 147, 147);
+    border-radius: 5px;
+    height: 50px;
+    text-indent: 10px;
+}
+
+.btn{
+    height: 50px;
+}
+.cc{
+    height: 140px;
+}
+.header{
+
+    font-family: "Archivo Black", sans-serif;
+    font-weight: 400;
+    font-style: normal;
+    color: #00b185;
+
+}
+.error{
+    border: 2px solid red;
+}
+.no-error{
+    border:2px solid green;
+}
