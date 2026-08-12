@@ -1,10 +1,17 @@
 import { Link } from "react-router-dom"
 import {LogoutHook} from '../context/logoutHOOK'
+import { useUserContext } from "../context/useUserContext";
+
 
 function Nav(){
     const {logout} = LogoutHook();
+    const { user } = useUserContext();
+
     const handleSubmit = (e)=>{
         logout()
+        
+
+        
     }
 
     return(
@@ -18,14 +25,17 @@ function Nav(){
                     <div className="collapse navbar-collapse my-4" id="navbarSupportedContent">
                         <ul className="navbar-nav me-4 ms-auto mb-2 mb-lg-0">
                             {/* //Logout */}
-                            <div className="logout mx-3">
+                            {user&&
+                            (<div className="logout me-3 mb-3">
                             <li className="nav-item">
                                 <button className="btn btn-outline-success btn-light " onClick={handleSubmit}>Log Out</button>
                             </li>
-                            </div>
+                            </div>)}
 
-                            {/* Dropdown */}
-                            <li className="nav-item dropdown me-3">
+                            {/* Dropdown */} {/* Login/signup */}
+                            {!user&&
+                            (<div>
+                            <li className="nav-item dropdown me-3 ms-1">
                             <span className="nav-link user-drop dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
                                 <i className="bi bi-person-circle"></i>
                             </span>
@@ -38,10 +48,10 @@ function Nav(){
                                 <li><span className="dropdown-item" href="#">Signup</span></li>
                                 </Link>
                             </ul>
+                            </li>
+                            </div>)}
 
                             
-                            {/* Login/signup */}
-                            </li>
                             <li className="nav-item">
                                 <Link className='text-decoration-none' to={'/see-notes'}>
                                 <span  className="nav-link active  bg-danger bg-opacity-10 border border-danger border-start-0 border-end-0 p-2">Notes</span>

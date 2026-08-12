@@ -39,7 +39,7 @@ function Signup(){
                         value={password}></input>
                         
                     </div>
-                    <input  type="submit" className=" btn-success btn w-75 justify-self-end mt-auto mb-5 p-2"></input>
+                    <input  type="submit" className=" btn-success btn w-75 justify-self-end mt-auto mb-5 p-2" disabled={loading}></input>
                 </form>
                 {error &&
                 <div className="bg-danger opacity-40 col-6 rounded-pill text-center p-2 ms-auto me-auto mt-3 error"><span className="text-light fw-bold">{error}</span></div>}

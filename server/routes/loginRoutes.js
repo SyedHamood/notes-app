@@ -10,6 +10,6 @@ router.post('/signup',controls.SignupUser)
 
 
 //Login
-router.get('/login',controls.LoginUser)
+router.post('/login',controls.LoginUser)
 
 module.exports = router;

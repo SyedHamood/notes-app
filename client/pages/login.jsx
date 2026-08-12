@@ -1,19 +1,24 @@
 import { useState } from "react"
-
+import {loginHook} from '../src/context/loginHOOK'
+import { useUserContext } from "../src/context/useUserContext"
 
 function Login(){
     const [email,setEmail] = useState('')
     const [password,setPassword] = useState('')
+    const {login,error,loading} = loginHook()
+    const {user} = useUserContext()
 
-    const handleSubmit = (e)=>{
+    const handleSubmit = async (e)=>{
         e.preventDefault();
+        await login(email,password)
+
     }
 
     return(
         <div className="row">
             <div className="col-6 cont-login h-50">
                 
-                <form className="d-flex flex-column align-items-center h-100 w-100 justify-content-center">
+                <form className="d-flex flex-column align-items-center h-100 w-100 justify-content-center" onSubmit={handleSubmit}>
                     <h1 className="mt-5 header">LOGIN</h1>
                     <div className="w-75 d-flex flex-column mt-2">
                         <label htmlFor="email">Email</label>
@@ -33,8 +38,10 @@ function Login(){
                         value={password}></input>
                         
                     </div>
-                    <input  type="submit" className=" btn-success btn w-75 justify-self-end mt-auto mb-5 p-2"></input>
+                    <input  type="submit" className=" btn-success btn w-75 justify-self-end mt-auto mb-5 p-2" disabled={loading}></input>
                 </form>
+                {error &&
+                <div className="bg-danger opacity-40 col-6 rounded-pill text-center p-2 ms-auto me-auto mt-3 error"><span className="text-light fw-bold">{error}</span></div>}
             </div>
         </div>
     )
