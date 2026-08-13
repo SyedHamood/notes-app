@@ -26,10 +26,17 @@ function Nav(){
                         <ul className="navbar-nav me-4 ms-auto mb-2 mb-lg-0">
                             {/* //Logout */}
                             {user&&
-                            (<div className="logout me-3 mb-3">
+                            (
+                            <div className="d-flex align-items-center">
+                            <li className="nav-item">
+                                <p className="h5 me-3 mb-3 text-decoration-underline">{user.user.email}</p>
+                            </li>
+                            <div className="logout me-3 mb-3">
+                            
                             <li className="nav-item">
                                 <button className="btn btn-outline-success btn-light " onClick={handleSubmit}>Log Out</button>
                             </li>
+                            </div>
                             </div>)}
 
                             {/* Dropdown */} {/* Login/signup */}

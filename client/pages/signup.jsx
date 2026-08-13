@@ -1,5 +1,7 @@
 import { useState } from "react"
 import {signupHook} from '../src/context/signupHOOK'
+import { redirect } from "react-router-dom"
+import { useNavigate } from "react-router-dom"
 
 function Signup(){
     const [email,setEmail] = useState('')
@@ -8,10 +10,15 @@ function Signup(){
 
     const [submit,setSubmit] = useState(false)
 
+    const navigate = useNavigate()
+
     const handleSubmit = async (e)=>{
         e.preventDefault();
         
-        await signup(email,password)
+        const success = await signup(email,password)
+        if(success){
+            navigate('/see-notes')
+        }
         
     }
 
@@ -42,7 +49,7 @@ function Signup(){
                     <input  type="submit" className=" btn-success btn w-75 justify-self-end mt-auto mb-5 p-2" disabled={loading}></input>
                 </form>
                 {error &&
-                <div className="bg-danger opacity-40 col-6 rounded-pill text-center p-2 ms-auto me-auto mt-3 error"><span className="text-light fw-bold">{error}</span></div>}
+                <div className="bg-danger opacity-40 col-6 rounded-pill text-center p-2 ms-auto me-auto my-3 error"><span className="text-light fw-bold">{error}</span></div>}
                 
             </div>
             

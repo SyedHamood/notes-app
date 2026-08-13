@@ -11,10 +11,11 @@ const noteSchema = new Schema({
     type: String,
     required: true
   },
-  favorite: {
-    type: Boolean,
-    default: false
-  }
+  user: {
+    type: String,
+    required: true
+  },
+
 },{timestamps:true});
 
 const Note = mongoose.model("Note", noteSchema);

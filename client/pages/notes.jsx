@@ -2,13 +2,18 @@ import { useEffect,useState } from "react"
 import { Link } from "react-router-dom"
 import { useNotesContext } from "../src/context/usenotecontext"
 import Modal from "../src/comps/modal"
+import { useUserContext } from "../src/context/useUserContext"
 
 function Notes(){
     const {notes,dispatch} = useNotesContext()
-    
+    const {user} = useUserContext();
     useEffect(()=>{
         const fetchNotes = async()=>{
-            const response = await fetch('/api/notes')
+            const response = await fetch('/api/notes',{
+                headers:{
+                    'Authorization' : `Bearer ${user.token}`
+                }
+            })
             const json = await response.json();
 
             if(response.ok){
@@ -16,12 +21,17 @@ function Notes(){
             }
         
         }
-        fetchNotes()
-    },[])
+        if(user){
+            fetchNotes()
+        }
+    },[dispatch,user])
 
     const deleteNote = async(id)=>{
         const response = await fetch(`/api/notes/${id}/delete`,{
-            method:'DELETE'
+            method:'DELETE',
+            headers:{
+                'Authorization' : `Bearer ${user.token}`
+            }
         })
         const json = await response.json();
         if(response.ok){
@@ -36,7 +46,7 @@ function Notes(){
                 {notes && notes.map((note)=>(
                     <div className="long p-3" key={note._id}>
 
-                        <div className="d-flex align-items-center">
+                        <div className="d-flex align-items-center text-cont">
 
                             <Link
                                 to={`/see-notes/${note._id}`}

@@ -1,25 +1,29 @@
 import { useState } from "react";
 import Modal from "../src/comps/modal";
-
+import { useUserContext } from "../src/context/useUserContext";
 
 function NoteForm(){
     const [showModal,setShowModal] = useState(false)
+    const {user} = useUserContext();
     async function handleSubmit(e) {
         e.preventDefault();
-
+        if(!user){
+            return
+        }
         const title = e.target.elements.title.value;
         const content = e.target.elements.content.value;
-
-        const response = await fetch('api/notes/create/post',{
-            method : 'POST',
-            headers:{
-                'Content-Type':'application/json'
-            },
-            body:JSON.stringify({
-                title:title,
-                content:content
+        
+            const response = await fetch('api/notes/create/post',{
+                method : 'POST',
+                headers:{
+                    'Content-Type':'application/json',
+                    'Authorization' : `Bearer ${user.token}`
+                },
+                body:JSON.stringify({
+                    title:title,
+                    content:content
+                })
             })
-        })
         const data = await response.json();
 
         if (response.ok) {

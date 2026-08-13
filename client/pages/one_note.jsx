@@ -1,14 +1,22 @@
 import { useParams } from "react-router-dom";
 import { useEffect,useState } from "react"
+import { useUserContext } from "../src/context/useUserContext";
 
 
 function OneNote(){
     const [note,setNote] = useState(null)
     const { id } = useParams();
-    
+    const {user} = useUserContext();
     useEffect(()=>{
         const fetchNote = async()=>{
-            const response = await fetch(`/api/notes/${id}`)
+            if(!user){
+                return
+            }
+            const response = await fetch(`/api/notes/${id}`,{
+                headers:{
+                    'Authorization' : `Bearer ${user.token}`
+                }
+            })
             const json = await response.json();
 
             if(response.ok){
@@ -35,7 +43,7 @@ function OneNote(){
                 </p>
             </div>
             
-            <div className="col-10  rounded bg-light">
+            <div className="col-10  rounded bg-light text-cont">
                 <p key={note._id} className="mt-3 details border-start border-danger border-5 px-2">{note.content}</p>
             </div>
             </div>}

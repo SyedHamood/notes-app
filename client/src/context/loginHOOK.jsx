@@ -34,7 +34,7 @@ export const loginHook = ()=>{
             localStorage.setItem('User',JSON.stringify(json))
 
             dispatch({type:'LOGIN',payload: json})
-
+            return true
         }
     }
     return {login,error,loading}

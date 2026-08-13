@@ -10,8 +10,8 @@ async function SignupUser(req,res){
     console.log(req.body)
     try{
         const user = await UserSchema.signup(email,password)
-
-        const token = create_token(req.body._id)
+        
+        const token = create_token(user._id)
         res.status(200).json({user,token})
         
 
@@ -25,7 +25,7 @@ async function LoginUser(req,res){
 
     try{
         const user = await UserSchema.login(email,password)
-        const token = create_token(req.body._id)
+        const token = create_token(user._id)
         res.status(200).json({user,token})
 
     }catch(err){

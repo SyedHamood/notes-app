@@ -1,4 +1,5 @@
 import { useState } from "react"
+import { useNavigate } from "react-router-dom"
 import {loginHook} from '../src/context/loginHOOK'
 import { useUserContext } from "../src/context/useUserContext"
 
@@ -8,10 +9,14 @@ function Login(){
     const {login,error,loading} = loginHook()
     const {user} = useUserContext()
 
+    const navigate = useNavigate();
+
     const handleSubmit = async (e)=>{
         e.preventDefault();
-        await login(email,password)
-
+        const success = await login(email,password)
+        if(success){
+            navigate('/see-notes')
+        }
     }
 
     return(
@@ -41,7 +46,7 @@ function Login(){
                     <input  type="submit" className=" btn-success btn w-75 justify-self-end mt-auto mb-5 p-2" disabled={loading}></input>
                 </form>
                 {error &&
-                <div className="bg-danger opacity-40 col-6 rounded-pill text-center p-2 ms-auto me-auto mt-3 error"><span className="text-light fw-bold">{error}</span></div>}
+                <div className="bg-danger opacity-40 col-6 rounded-pill text-center p-2 ms-auto me-auto my-3 error"><span className="text-light fw-bold">{error}</span></div>}
             </div>
         </div>
     )

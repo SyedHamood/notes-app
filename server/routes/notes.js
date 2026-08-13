@@ -3,6 +3,10 @@ const controls = require('../controllers/control')
 
 const router = express.Router();
 
+
+//Middleware
+router.use(controls.auth)
+
 //Routes
 
 

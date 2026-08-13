@@ -16,7 +16,7 @@ const LoginSchema = Schema({
     password:{
         type:String,
         required:true,
-        unique:true    
+   
     }
 })
 

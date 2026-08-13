@@ -123,3 +123,6 @@ hr {
 .no-error{
     border:2px solid green;
 }
+.text-cont{
+    text-wrap: wrap;
+}
